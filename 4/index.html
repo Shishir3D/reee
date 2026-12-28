@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>पैसा टिप्! • एउटा नेपाली किस्सा</title>
+<meta name="description" content="के अङ्ग्रेजीको टिप नेपालीबाट आएको हो? ४७ सेकेन्डमा एउटा रमाइलो लोककथा र त्यसको वास्तविकता।">
+<meta property="og:image" content="https://reee.tech/4/poster.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100b12;color:#ffefda;font:16px/1.6 system-ui}main{display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse,#773227,transparent 70%)}
+article{position:relative;width:min(100vw,56.25svh);aspect-ratio:9/16;box-shadow:0 0 80px #090512;overflow:hidden}
+video{display:block;width:100%;height:100%;background:black}
+button{position:absolute;inset:0;background:linear-gradient(transparent 72%,#110711cd);border:0;display:flex;justify-content:center;align-items:end;padding:0 0 9%;cursor:pointer}
+button[hidden]{display:none}span{padding:.7em 1.6em;background:#ffda71;border-radius:100px;font:700 17px system-ui;color:#351721;box-shadow:0 5px 21px #230d13}
+footer{max-width:560px;margin:auto;padding:22px 25px 54px;font-size:14px;color:#dbcac0}a{color:#ffd87a}summary{cursor:pointer;margin-top:20px}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:-4px}
+</style>
+</head>
+<body>
+<main><article>
+<video playsinline controls preload="metadata" poster="./poster.jpg" src="./PaisaTip.mp4" aria-label="पैसा टिप्! नेपाली भाषामा छोटो एनिमेसन"></video>
+<button hidden><span>▶　आवाजसहित हेर्नुहोस्</span></button>
+</article></main>
+<footer>
+<a href="./PaisaTip.mp4" download>भिडियो डाउनलोड गर्नुहोस्</a>
+<details><summary>कथा, तथ्य र श्रेय</summary>
+<p>पात्रहरू काल्पनिक हुन्। जङ्गबहादुर राणाले <a href="https://ifa.gov.np/media/publications/documents/200_Years_of_Nepal-Britain_Relations_A_Way_Forward.pdf">सन् १८५० मा बेलायत भ्रमण</a> गरेका थिए। अङ्ग्रेजीमा बक्सिसको अर्थमा ‘टिप’ शब्द <a href="https://wehd.com/95/Tip_sb3.html">सन् १७५५ मै लेखिएको</a> भेटिन्छ।</p>
+<p lang="en">Original 3D animation and synthesized speech. Piper Chitwan and Google Nepali voices. Performer’s reaction adapted using <a href="https://www.openslr.org/43/">Google Nepali speech data</a>, retimed and mixed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Music and effects generated with Sound.</p></details>
+</footer>
+<script>
+const v=document.querySelector('video'),b=document.querySelector('button')
+v.controls=false;b.hidden=false
+b.onclick=()=>{b.hidden=true;v.controls=true;v.muted=false;v.play().catch(()=>{v.controls=true})}
+v.onended=()=>{v.controls=false;b.hidden=false;v.currentTime=0;b.firstElementChild.textContent='↻　फेरि हेर्नुहोस्'}
+</script></body></html>

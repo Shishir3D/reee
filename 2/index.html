@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Packed for winter. Landed in Qatar.</title>
+<meta name="description" content="Shishir’s Christmas trip from Kathmandu to Coventry via Doha, with Bangor University up next.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#130e0b;display:grid;place-items:center;height:100vh;height:100dvh;color:white;font-family:system-ui,sans-serif}
+main{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;box-shadow:0 0 110px #ff762d2b}
+video,button{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{cursor:pointer;color:white;border:0;background:linear-gradient(transparent 28%,#04152322 40%,#041523ed 94%);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8% 7% 12%;text-align:left;font:inherit}
+button[hidden]{display:none}strong{font-size:min(9vw,5vh);line-height:1.03;letter-spacing:-.043em}em{font-style:normal;color:#ffac52}
+span{font-size:clamp(13px,1.9vh,18px);font-weight:750;display:flex;align-items:center;gap:.65em;margin-top:1.6em;background:white;color:#071720;padding:.8em 1.25em;border-radius:50px}
+button:hover span,button:focus-visible span{background:#ffac52}
+</style></head>
+<body><main><video playsinline controls preload="metadata" poster="cover.jpg" src="Trip.mp4" aria-label="Shishir’s journey from Nepal to the UK, narrated and captioned"></video>
+<button hidden><strong><small style="font-size:.36em;letter-spacing:.12em">NEPAL → UK  /  01:00</small><br>Packed for winter.<br><em>Landed in Qatar.</em></strong><span>▶ &nbsp; Play with sound</span></button></main>
+<script>
+const v=document.querySelector('video'),b=document.querySelector('button');
+b.hidden=false;v.controls=false;
+b.onclick=()=>{b.hidden=true;v.controls=true;v.play().catch(()=>{v.controls=true})};
+v.onended=()=>{v.controls=false;b.hidden=false;b.querySelector('span').textContent='↻  Replay'};
+</script></body></html>

@@ -92,3 +92,65 @@ h1{font-size:clamp(60px,16vw,93px);margin:15px 0}
 @media(max-width:380px){.bag span{display:none}.actions a{font-size:13px;padding:0 10px}.row{flex-wrap:wrap}}
 
 @media(max-width:360px){.actions a{font-size:12px;padding:0 9px;white-space:nowrap}.actions span,.actions svg{display:none}}
+header{padding-block:10px;background:white}
+.brand img{width:54px;height:60px;object-fit:contain}
+.hero{background:#0b3d30;display:grid;grid-template-columns:46fr 54fr}
+.hero:before,.hero:after{content:none}
+.copy{padding:clamp(40px,4vw,76px) 1vw clamp(40px,4vw,76px) var(--pad);align-self:center}
+.eyebrow{color:#ffdc82;gap:6px}
+h1{font-size:min(6.45vw,115px);line-height:.98;margin:20px 0}
+.copy p{max-width:24em;font-size:clamp(16px,1.3vw,22px)}
+.scene{position:relative;min-height:33vw}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.spot{bottom:6%;right:6%}
+.contact{background:transparent}
+.actions a:hover{background:#fff;color:#103f31}
+.packed .product div,.pack{background:white;border:1px solid #e8e4d9}
+.packed .product img,.pack{object-fit:contain;padding:7%}
+.quick{display:flex;align-items:center;gap:6px;font-weight:650;font-size:14px;margin-top:12px;color:#106441}
+.quick svg{width:19px;height:19px}
+.quick:hover{text-decoration:underline}
+#visit{gap:22px;justify-content:space-between}
+#visit .eyebrow{color:#16513d;margin-bottom:10px}
+#photos{width:100%;display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:14px}
+#photos button{flex:0 0 22%;scroll-snap-align:start}
+#photos img{aspect-ratio:4/5;border-radius:12px}
+.gallery{display:block;width:100%;object-fit:contain;max-height:67dvh;border-radius:12px;margin-top:-38px}
+dialog .row>button:not(.plus){padding:9px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:32px var(--pad);font-size:14px}
+footer a,.directions{font-weight:700}
+@media(max-width:1080px){
+.actions a{padding:0 13px;font-size:14px}
+.actions{gap:8px}
+.hero{grid-template-columns:1fr 1fr}
+.copy{padding-right:2vw}
+.scene img{object-position:42% center}
+}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr}
+.scene{height:53vw;min-height:0}
+.scene img{object-position:50% 25%}
+.copy{padding:30px var(--pad)}
+.copy p{max-width:34em}
+h1{font-size:clamp(44px,8.25vw,68px);margin:14px 0}
+h1 br{display:none}
+h1 em:before{content:' '}
+.actions{margin-top:18px}
+.actions a{height:43px}
+#photos button{flex-basis:40%}
+}
+@media(max-width:700px){
+.brand img{width:38px;height:43px}
+.copy p{font-size:15px}
+h1{font-size:12.4vw}
+h1 br{display:block}
+h1 em:before{content:''}
+#photos button{flex-basis:61%}
+.spot{font-size:12px;padding:4px 10px 4px 4px}
+.spot strong{width:25px;height:25px;font-size:17px}
+.quick{font-size:12px;gap:4px}
+.quick svg{width:16px}
+.packed .product img{padding:5%}
+#shop{scroll-margin-top:118px}
+}
+@media(max-width:380px){.actions a{font-size:12px;padding:0 10px}.quick{font-size:11px}}

@@ -2,7 +2,7 @@ const products = [
  ['Chicken momo','20 pieces',699,'Momo & noodles','momo','dumplings frozen'],
  ['Green dalle khursani','100 g',249,'Fresh',20,'chilli pepper'],
  ['Masoor dal','2 kg',300,'Rice & dal',0,'red split lentils'],
- ['Wai Wai noodles','75 g',69,'Momo & noodles',7,'instant chicken'],
+ ['Wai Wai Chicken','75 g packet',69,'Momo & noodles','n22','waiwai yy noodles instant chicken'],
  ['Basmati rice','5 kg',1249,'Rice & dal',6,'chamal bhat'],
  ['Momo masala','100 g',189,'Spices & oils',34,'spice mix'],
  ['Nepali black tea','250 g',399,'Tea & snacks',11,'chiya'],
@@ -14,15 +14,21 @@ const products = [
  ['Chow mein','400 g',299,'Momo & noodles',24,'noodles'],
  ['Chocolate selection','200 g',369,'Tea & snacks',26,'sweets'],
  ['Fresh saag','1 bunch',149,'Fresh',17,'greens'],
- ['Hard churpi','100 g',299,'Tea & snacks',15,'cheese']
+ ['Hard churpi','100 g',299,'Tea & snacks',15,'cheese'],
+ ['Current Hot & Spicy','Single packet',149,'Momo & noodles','n10','instant noodles chilli'],
+ ['Wai Wai Chicken Carton','30 × 75 g',1599,'Momo & noodles','n00','waiwai yy box case noodles'],
+ ['Current Family Box','20 packets',2399,'Momo & noodles','n30','hot spicy noodles carton case'],
+ ['Wai Wai Vegetable','Single packet',69,'Momo & noodles','n42','veg waiwai yy noodles'],
+ ['Current Hot & Spicy','5 pack',599,'Momo & noodles','n12','multipack noodles chilli']
 ].map(([name,size,price,category,photo,keywords],id)=>({name,size,price,category,src:'nepal/'+photo+'.webp',keywords,id}))
 const $=s=>document.querySelector(s), panel=$('#panel'), inside=$('#inside'), input=$('input')
 const money=p=>'£'+(p/100).toFixed(2)
 const whatsapp=msg=>'https://wa.me/447350143223?text='+encodeURIComponent(msg)
 const photoLink=p=>new URL(p.src,location.href).href
-const item=(p,n)=>n+' × '+p.name+' ('+p.size+') — '+money(n*p.price)+'\n'+photoLink(p)
-const intro='Hi! I’m trying the Little Nepal demo. Could you check availability and pricing for these items?\n\n'
-$('[data-wa]').href=whatsapp('Hi! I have a question about the Little Nepal demo groceries.')
+const item=(p,n)=>n+' × '+p.name+' ('+p.size+')\n'+photoLink(p)
+const ask=(p,n)=>`Hi! Could I order ${n} × ${p.name} (${p.size}) in Coventry? How much would that be?
+${photoLink(p)}`
+$('[data-wa]').href=whatsapp('Hi! Could I check availability and prices for a few groceries in Coventry?')
 let cart={}, category='All groceries', view=null
 try{
  const saved=JSON.parse(localStorage.getItem('little-nepal-v1'))
@@ -44,12 +50,12 @@ function change(id,delta){
 function render(){
  $('#count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)
  const query=input.value.trim().toLowerCase().split(/\s+/)
- const list=products.filter(p=>(category==='All groceries'||p.category===category)&&query.every(word=>(p.name+' '+p.category+' '+p.keywords).toLowerCase().includes(word)))
- $('#grid').innerHTML=list.map(p=>`<article><button class="product" onclick="detail(${p.id})"><div><img loading="lazy" src="${p.src}" alt=""></div><h3>${p.name}</h3><small>${p.size}</small></button><div class="row">${money(p.price)}${step(p)}</div></article>`).join('')||'<button class="share" onclick="resetSearch()">No matches · Show all</button>'
+ const list=[3,16,17,18,19,20,0,1,2,4,5,6,7,8,9,10,11,12,13,14,15].map(id=>products[id]).filter(p=>(category==='All groceries'||p.category===category)&&query.every(word=>(p.name+' '+p.category+' '+p.keywords).toLowerCase().includes(word)))
+ $('#grid').innerHTML=list.map(p=>`<article class="${p.src.startsWith('nepal/n')?'packed':''}"><button class="product" onclick="detail(${p.id})"><div><img loading="lazy" src="${p.src}" alt=""></div><h3>${p.name}</h3><small>${p.size}</small></button><div class="row">${money(p.price)}${step(p)}</div><a class="quick" href="${whatsapp(ask(p,cart[p.id]||1))}"><svg><use href="#wa"/></svg> Ask on WhatsApp</a></article>`).join('')||'<button class="share" onclick="resetSearch()">No matches · Show all</button>'
  for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',btn.textContent===category)
 }
 function resetSearch(){input.value='';category='All groceries';render()}
-for(const c of ['All groceries','Rice & dal','Momo & noodles','Spices & oils','Fresh','Tea & snacks']){
+for(const c of ['All groceries','Momo & noodles','Rice & dal','Spices & oils','Fresh','Tea & snacks']){
  const btn=document.createElement('button')
  btn.textContent=c
  btn.onclick=()=>{category=c;input.value='';render()}
@@ -64,10 +70,10 @@ function show(content,key){
  if(!panel.open)panel.showModal()
  if(reset)panel.scrollTop=0
 }
-const notice='<p>Sample prices. WhatsApp opens a draft with photo links for the demo creator. No purchase is made.</p>'
+
 function detail(id){
  const p=products[id], n=cart[id]||1
- show(`<img class="big" src="${p.src}" alt="${p.name}"><h2>${p.name}</h2><small>${p.size} · ${money(p.price)} each</small><div class="row">${cart[id]?money(n*p.price):'Add to basket'}${step(p)}</div>${notice}<a class="order" href="${whatsapp(intro+item(p,n))}">Ask on WhatsApp</a><button class="share" id="share">Share photo</button>`,id)
+ show(`<img class="big ${p.src.startsWith('nepal/n')?'pack':''}" src="${p.src}" alt="${p.name}"><h2>${p.name}</h2><small>${p.size} · ${money(p.price)} each</small><div class="row">${cart[id]?money(n*p.price):'Add to basket'}${step(p)}</div><a class="order" href="${whatsapp(ask(p,n))}">Order on WhatsApp</a><button class="share" id="share">Share photo</button>`,id)
  const btn=$('#share')
  if(!navigator.canShare){btn.outerHTML=`<a class="share" href="${p.src}" download="${p.name}.webp">Save photo</a>`;return}
  btn.onclick=async()=>{
@@ -81,9 +87,16 @@ function detail(id){
 }
 function openBag(){
  const list=selected()
- const msg=intro+list.map(p=>item(p,cart[p.id])).join('\n\n')+'\n\nSample total: '+money(total())
- show('<h2>Your basket</h2>'+(list.length?list.map(p=>`<div class="line"><img src="${p.src}" alt=""><div><b>${p.name}</b><br><small>${p.size}</small>${step(p)}</div>${money(p.price*cart[p.id])}</div>`).join('')+`<div class="row">Subtotal <b>${money(total())}</b></div>${notice}<a class="order" href="${whatsapp(msg)}">Enquire on WhatsApp</a>`:'<p>Your basket is empty.</p>')+'<button class="share" onclick="panel.close();document.getElementById(&quot;shop&quot;).scrollIntoView()">Continue shopping</button>','bag')
+ const msg='Hi! I’d like to order the following in Coventry. Could you confirm availability and the total?\n\n'+list.map(p=>item(p,cart[p.id])).join('\n\n')
+ show('<h2>Your basket</h2>'+(list.length?list.map(p=>`<div class="line"><img src="${p.src}" alt=""><div><b>${p.name}</b><br><small>${p.size}</small>${step(p)}</div>${money(p.price*cart[p.id])}</div>`).join('')+`<div class="row">Estimated total <b>${money(total())}</b></div><a class="order" href="${whatsapp(msg)}">Order on WhatsApp</a>`:'<p>Your basket is empty.</p>')+'<button class="share" onclick="panel.close();document.getElementById(&quot;shop&quot;).scrollIntoView()">Continue shopping</button>','bag')
 }
 panel.onclick=e=>{const r=panel.getBoundingClientRect();if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close()}
-$('#photos').innerHTML=[22,20,6,0,34,4,5,2,3,7,9,10,11,12,13,14,15,17,37,19,21,24,26,27,29,30,33,36,40,41,45,46].map(i=>`<a href="nepal/${i}.webp"><img loading="lazy" src="nepal/${i}.webp" alt="Open catalogue photo ${i}"></a>`).join('')
+const photos=[
+ [9,'Wai Wai cartons and groceries'],[2,'Snacks by the entrance'],[4,'Fresh greens'],[7,'Shopfront on Walsgrave Road'],[8,'Tea and pantry shelves'],[10,'Noodles and rice'],[6,'Vegetable crates'],[1,'Street view'],[3,'Butcher counter'],[5,'Fresh meat']
+]
+function gallery(i){
+ const [id,name]=photos[i]
+ show(`<img class="gallery" src="nepal/store${id}.webp" alt="${name}"><div class="row"><button aria-label="Previous photo" onclick="gallery(${(i+9)%10})">←</button><small>${i+1}/10 · ${name}</small><button aria-label="Next photo" onclick="gallery(${(i+1)%10})">→</button></div>`,'gallery')
+}
+$('#photos').innerHTML=photos.map(([id,name],i)=>`<button onclick="gallery(${i})"><img loading="lazy" src="nepal/store${id}.webp" alt="${name}"></button>`).join('')
 render()

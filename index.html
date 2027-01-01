@@ -2,11 +2,11 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Little Nepal • Coventry grocery demo</title>
+<title>Little Nepal • Nepali groceries in Coventry</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#fffaf0">
-<link rel="icon" href="nepal/48.webp">
-<link rel="stylesheet" href="nepal/shop.css">
-<script defer src="nepal/shop.js"></script>
+<link rel="icon" href="nepal/48.webp" type="image/webp">
+<link rel="stylesheet" href="nepal/shop.css?v=2">
+<script defer src="nepal/shop.js?v=2"></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -16,29 +16,36 @@
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 </svg>
 <header>
-<a class="brand" href="#"><svg viewBox="0 0 70 48" aria-hidden="true"><circle cx="46" cy="13" r="11" fill="#cb261d"/><path fill="currentColor" d="M0 43 27 3l12 18 6-5 25 27H44L28 19l5 15-7-5-6 8 3-14-14 20Z"/></svg>Little Nepal</a>
-<label><svg><use href="#search"/></svg><input type="search" placeholder="Search for momo, dal, spices…" aria-label="Search groceries"></label>
+<a class="brand" href="#"><img src="nepal/48.webp" alt="">Little Nepal</a>
+<label><svg><use href="#search"/></svg><input type="search" placeholder="Search Wai Wai, Current, dal…" aria-label="Search groceries"></label>
 <a href="#visit" class="location"><svg><use href="#pin"/></svg>Coventry</a>
 <button class="bag" onclick="openBag()"><svg><use href="#basket"/></svg><span>Basket</span><b id="count">0</b></button>
 </header>
 <main>
 <section class="hero">
 <div class="copy">
-<div class="eyebrow"><i></i> Nepali groceries in Coventry</div>
-<h1>A taste of<br><em>home.</em></h1>
-<p>From steaming momo to your everyday dal bhat.<br>Find your Nepali favourites on Walsgrave Road.</p>
-<div class="actions"><a class="cta" href="#shop">Shop groceries <span>↓</span></a><a class="contact" data-wa><svg><use href="#wa"/></svg> WhatsApp demo</a></div>
+<div class="eyebrow"><svg><use href="#pin"/></svg> Walsgrave Road · Coventry</div>
+<h1>Little Nepal<br><em>in Coventry.</em></h1>
+<p>Pick up a packet of Wai Wai, a whole carton or the ingredients for tonight’s dal bhat.</p>
+<div class="actions"><a class="cta" href="#shop">Shop groceries <span>↓</span></a><a class="contact" data-wa><svg><use href="#wa"/></svg> WhatsApp</a></div>
 </div>
-<button class="spot" onclick="detail(0)"><strong>+</strong> Chicken momo</button>
+<div class="scene">
+<img src="nepal/coventry.webp" alt="Enhanced view of Little Nepal on Walsgrave Road">
+<button class="spot" onclick="gallery(0)"><strong><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-4 3 2 4-5 5 6"/></svg></strong> See inside the shop</button>
+</div>
 </section>
 <section id="shop">
-<div class="title"><h2>Shop groceries</h2><small>Demo shop · Sample prices</small></div>
+<div class="title"><h2>Shop groceries</h2><small>Check prices and availability on WhatsApp</small></div>
 <nav aria-label="Products" id="categories"></nav>
 <div id="grid"></div>
 </section>
-<section id="visit"><img width="105" src="nepal/48.webp" alt="Little Nepal"><div><h2>Visit Little Nepal</h2><p>235 Walsgrave Road, Coventry CV2 4HH</p><a href="https://www.google.com/maps/search/?api=1&query=Little+Nepal+235+Walsgrave+Road+Coventry+CV2+4HH">Get directions ↗</a></div>
-<div><b>Independent storefront demo</b><p>Illustrative photos, stock and prices. WhatsApp opens a chat with the demo creator. No orders or payments are taken here.</p><a href="https://www.littlenepal.co.uk/">Official shop ↗</a></div></section>
-<details><summary>Photo gallery · Little Nepal website imagery</summary><p>Includes stock photography from the shop’s site. The momo image is an original AI illustration.</p><div id="photos"></div></details>
+<section id="visit">
+<div><div class="eyebrow">235 Walsgrave Road · CV2 4HH</div>
+<h2>Inside Little Nepal</h2></div>
+<a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Little+Nepal+Coventry&amp;query_place_id=ChIJXWEc2P1Ld0gRlkO9-bdzxHQ">Open Google Maps ↗</a>
+<div id="photos"></div>
+<small>Shop photos from Google Maps · Cover enhanced with AI</small></section>
+<footer><a href="https://www.littlenepal.co.uk/">Little Nepal website ↗</a><span>Independent catalogue · WhatsApp enquiries go to Shishir.</span></footer>
 </main>
 <dialog id="panel"><button class="close" aria-label="Close" onclick="panel.close()">×</button><div id="inside"></div></dialog>
 </body></html>

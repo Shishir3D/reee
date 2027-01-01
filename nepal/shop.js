@@ -96,7 +96,23 @@ const photos=[
 ]
 function gallery(i){
  const [id,name]=photos[i]
- show(`<img class="gallery" src="nepal/store${id}.webp" alt="${name}"><div class="row"><button aria-label="Previous photo" onclick="gallery(${(i+9)%10})">←</button><small>${i+1}/10 · ${name}</small><button aria-label="Next photo" onclick="gallery(${(i+1)%10})">→</button></div>`,'gallery')
+ show(`<img class="gallery" src="nepal/store${id}.webp?v=3" alt="${name}"><div class="row"><button aria-label="Previous photo" onclick="gallery(${(i+9)%10})">←</button><small>${i+1}/10 · ${name}</small><button aria-label="Next photo" onclick="gallery(${(i+1)%10})">→</button></div>`,'gallery')
 }
-$('#photos').innerHTML=photos.map(([id,name],i)=>`<button onclick="gallery(${i})"><img loading="lazy" src="nepal/store${id}.webp" alt="${name}"></button>`).join('')
+$('#photos').innerHTML=photos.map(([id,name],i)=>`<button onclick="gallery(${i})"><img loading="lazy" src="nepal/store${id}.webp?v=3" alt="${name}"></button>`).join('')
 render()
+
+// Warm the same WebP URLs used by both the gallery and the viewer.
+window.addEventListener('load',()=>{
+ const network=navigator.connection
+ if(network?.saveData || /2g/.test(network?.effectiveType))return
+ const warm=async()=>{
+  const images=Array.from(document.querySelectorAll('#photos img'))
+  for(const image of images){
+   image.fetchPriority='low'
+   image.loading='eager'
+   try{await image.decode()}catch{}
+  }
+ }
+ if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:1500})
+ else setTimeout(warm,200)
+},{once:true})

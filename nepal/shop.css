@@ -19,9 +19,9 @@ label:focus-within{outline:2px solid}
 .bag,.order{background:var(--green);color:white;padding:12px 20px}
 .bag b{background:var(--yellow);color:var(--green);min-width:23px;line-height:23px;border-radius:24px;font-size:14px}
 .location{font-weight:650;gap:5px}
-.hero{isolation:isolate;position:relative;background:#ac0908;color:var(--cream);overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:url(momo.webp) center 49%/cover}
-.hero:after{background:linear-gradient(90deg,#80030091,transparent 56%)}
+
+
+
 .copy{padding:clamp(44px,4.5vw,84px) var(--pad)}
 .eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.15em}
 i{width:32px;height:2px;background:var(--yellow)}
@@ -46,10 +46,19 @@ nav{overflow:auto;padding:22px 0 26px;scrollbar-width:thin}
 nav button,.share{white-space:nowrap;border:1px solid #c8cfc4;padding:11px 20px;font-size:15px}
 nav [aria-pressed=true],nav button:hover{background:var(--green);color:white}
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
-article{min-width:0}
+article{min-width:0;display:flex;flex-direction:column}
+#grid{grid-auto-rows:1fr}
+.product{display:flex;flex-direction:column;flex:1;align-items:stretch}
+.product h3{line-height:1.2;min-height:2.4em;text-wrap:balance}
+.product small{margin-top:auto;padding-top:4px}
+article .row{min-height:40px;font-variant-numeric:tabular-nums}
+article .step{min-width:0;justify-content:space-between}
+article .step button{flex-shrink:1}
 .product{text-align:left;width:100%}
 .product div{overflow:hidden;border-radius:18px;margin-bottom:14px}
-.product img,#photos img,.big{width:100%;aspect-ratio:1.28;object-fit:cover;display:block;transition:transform .35s}
+.product div,.big{aspect-ratio:1.28}
+.product img,#photos img{height:100%}
+.product img,#photos img,.big{width:100%;object-fit:cover;display:block;transition:transform .35s}
 .product:hover img{transform:scale(1.06)}
 h3{font-size:20px;letter-spacing:-.035em}
 .row{margin-top:10px;font-weight:700;font-size:19px}
@@ -74,34 +83,34 @@ dialog p{margin:16px 0;font-size:14px}
 .line .step{width:max-content;margin-top:6px}
 button:hover,.actions a:hover,.order:hover{filter:brightness(.92)}
 @media(max-width:950px){
-header{gap:16px}.location{display:none}#grid{grid-template-columns:repeat(3,1fr)}#visit div:last-child{margin:22px 0 0}.hero:before{background-position:44% center}.hero:after{background:linear-gradient(90deg,#8c0000ed,transparent 76%)}
+header{gap:16px}.location{display:none}#grid{grid-template-columns:repeat(3,1fr)}#visit div:last-child{margin:22px 0 0}
 }
 @media(max-width:700px){
 header{padding:11px var(--pad);flex-wrap:wrap;gap:10px}.brand{font-size:26px}.bag{padding:9px 13px;gap:6px;font-size:14px}label{order:3;flex-basis:100%;height:39px;max-width:none}input{font-size:16px}
 .copy{padding:32px var(--pad) 68vw}
-.hero:before{top:auto;height:75vw;background-size:auto 100%;background-position:right bottom;mask-image:linear-gradient(transparent,black 27%)}
-.hero{background:linear-gradient(125deg,#ad0604,#d6110a)}
-.hero:after{display:none}.eyebrow{font-size:10px}
+
+
+.eyebrow{font-size:10px}
 h1{font-size:clamp(60px,16vw,93px);margin:15px 0}
 .copy p{font-size:14px}.copy br:not(h1 br){display:none}.actions{margin-top:20px;gap:8px}.cta,.contact{font-size:14px;padding:0 14px;height:44px;gap:6px}
 .spot{bottom:16px;right:5%;font-size:12px}
 #shop{padding-top:29px;scroll-margin-top:112px}.title{align-items:start;flex-direction:column;gap:5px}nav{margin-right:-5vw;padding:15px 0 18px;gap:7px}nav button{padding:9px 14px;font-size:14px}
-#grid{grid-template-columns:repeat(2,1fr);gap:24px 12px}h3{font-size:16px}.row{font-size:16px;gap:3px}.step button{width:30px;height:35px}.step{font-size:14px}.product img{aspect-ratio:1}.product div{margin-bottom:8px}.plus{width:36px;height:36px}
-#visit{display:block}#visit img{margin-bottom:20px}
+#grid{grid-template-columns:repeat(2,1fr);gap:24px 12px}h3{font-size:16px}.row{font-size:16px;gap:3px}.step button{width:30px;height:35px}.step{font-size:14px}.product div{aspect-ratio:1}.product div{margin-bottom:8px}.plus{width:36px;height:36px}
+#visit{display:block}
 }
-@media(max-width:380px){.bag span{display:none}.actions a{font-size:13px;padding:0 10px}.row{flex-wrap:wrap}}
+@media(max-width:380px){.bag span{display:none}.actions a{font-size:13px;padding:0 10px}article .row{font-size:14px}article .step button{width:26px}}
 
 @media(max-width:360px){.actions a{font-size:12px;padding:0 9px;white-space:nowrap}.actions span,.actions svg{display:none}}
 header{padding-block:10px;background:white}
 .brand img{width:54px;height:60px;object-fit:contain}
-.hero{background:#0b3d30;display:grid;grid-template-columns:46fr 54fr}
-.hero:before,.hero:after{content:none}
+
+
 .copy{padding:clamp(40px,4vw,76px) 1vw clamp(40px,4vw,76px) var(--pad);align-self:center}
 .eyebrow{color:#ffdc82;gap:6px}
 h1{font-size:min(6.45vw,115px);line-height:.98;margin:20px 0}
 .copy p{max-width:24em;font-size:clamp(16px,1.3vw,22px)}
-.scene{position:relative;min-height:33vw}
-.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+
+
 .spot{bottom:6%;right:6%}
 .contact{background:transparent}
 .actions a:hover{background:#fff;color:#103f31}
@@ -113,28 +122,28 @@ h1{font-size:min(6.45vw,115px);line-height:.98;margin:20px 0}
 #visit{gap:22px;justify-content:space-between}
 #visit .eyebrow{color:#16513d;margin-bottom:10px}
 #photos{width:100%;display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:14px}
-#photos button{flex:0 0 22%;scroll-snap-align:start}
-#photos img{aspect-ratio:4/5;border-radius:12px}
-.gallery{display:block;width:100%;object-fit:contain;max-height:67dvh;border-radius:12px;margin-top:-38px}
+#photos button{flex:0 0 22%;min-width:0;aspect-ratio:4/5;scroll-snap-align:start;overflow:hidden;border-radius:12px;background:#d8decd}
+#photos img{object-fit:cover}
+.gallery{display:block;width:100%;object-fit:contain;height:min(67dvh,110vw,530px);background:#14241f;border-radius:12px;margin-top:-38px}
 dialog .row>button:not(.plus){padding:9px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:32px var(--pad);font-size:14px}
 footer a,.directions{font-weight:700}
 @media(max-width:1080px){
 .actions a{padding:0 13px;font-size:14px}
 .actions{gap:8px}
-.hero{grid-template-columns:1fr 1fr}
+
 .copy{padding-right:2vw}
-.scene img{object-position:42% center}
+
 }
 @media(max-width:900px){
-.hero{grid-template-columns:1fr}
-.scene{height:53vw;min-height:0}
-.scene img{object-position:50% 25%}
+
+
+
 .copy{padding:30px var(--pad)}
 .copy p{max-width:34em}
 h1{font-size:clamp(44px,8.25vw,68px);margin:14px 0}
-h1 br{display:none}
-h1 em:before{content:' '}
+h1 br{display:block}
+
 .actions{margin-top:18px}
 .actions a{height:43px}
 #photos button{flex-basis:40%}
@@ -154,3 +163,30 @@ h1 em:before{content:''}
 #shop{scroll-margin-top:118px}
 }
 @media(max-width:380px){.actions a{font-size:12px;padding:0 10px}.quick{font-size:11px}}
+
+/* A single blended photograph across both parts of the masthead. */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:44% 56%;background:#671b0d;color:var(--cream)}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.hero::before{background:url(coventry.webp) left center/cover;filter:blur(7px);transform:scale(1.06)}
+.hero::after{background:linear-gradient(105deg,rgba(87,11,3,.92),rgba(135,24,8,.80) 32%,rgba(99,20,4,.32) 70%)}
+.copy{z-index:1}
+.scene{position:relative;min-height:36vw}
+.scene img{position:absolute;inset:0 0 0 auto;width:110%;height:100%;object-fit:cover;object-position:50% 24%;mask-image:linear-gradient(90deg,transparent,#0005 10%,black 27%)}
+.contact{background:#400a0438}
+@media(max-width:1080px){
+.hero{grid-template-columns:45% 55%}
+.scene img{width:115%}
+}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr}
+.copy{padding-bottom:8px}
+.scene{height:62vw;min-height:0}
+.scene img{width:100%;object-position:center 35%;mask-image:linear-gradient(transparent,black 17%)}
+.hero::before{background-position:center bottom;background-size:auto 165%;filter:blur(13px);transform:scale(1.15)}
+.hero::after{background:linear-gradient(160deg,#540b03e8,#94230bb8 56%,#45100599)}
+}
+@media(max-width:700px){
+.copy{padding-bottom:2px}
+.scene{height:65vw}
+.scene img{mask-image:linear-gradient(transparent,#000b 11%,black 24%)}
+}

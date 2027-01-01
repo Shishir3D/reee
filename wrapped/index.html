@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shishir’s Mixtape • ChatGPT Wrapped 2026</title><meta name="description" content="Six stories and three original beats. Press play on Shishir’s 2026."><style>*{box-sizing:border-box}
+:root{--paper:#f2eddf;--ink:#191915;--red:#ff4824;--label:#ff5129}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,Helvetica,sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.28;mix-blend-mode:multiply;z-index:10;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23a)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+button{background:none;color:inherit;font:inherit;padding:0;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #4484ec;outline-offset:3px}
+header,main,.player{width:min(91%,1370px);margin:auto}
+header,.player,.tools,.meta,.row,.time{display:flex;align-items:center;justify-content:space-between}
+header,.meta,.time,.index,.length,.tools,.caption,.info{font:700 12px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.05em}
+header{height:78px;border-bottom:2px solid}
+.logo{font:1000 38px/1 Arial;letter-spacing:-3.5px;transform:skew(-12deg) scaleX(1.24);transform-origin:left}
+sup{font:700 13px Arial;vertical-align:top;margin-left:4px}
+.tools{gap:24px}.tools button{display:flex;align-items:center;gap:7px;text-transform:uppercase}
+.tools button:hover,.row:hover strong{color:#cc3113}
+svg{width:22px;height:22px;fill:currentColor}
+main{min-height:calc(100svh - 184px);display:grid;grid-template-columns:55% 40%;align-items:center;gap:5%;padding:42px 0 55px}
+body{padding-bottom:106px}
+h1{font-weight:1000;font-size:clamp(65px,7.2vw,108px);line-height:.9;letter-spacing:-.038em;margin:0 0 32px -.055em;transform:scaleX(.94);transform-origin:left;-webkit-text-stroke:0}
+.meta{border-bottom:2px solid;padding:0 0 10px}
+.row{width:100%;border-bottom:1px solid #19191566;gap:16px;text-align:left;min-height:48px;padding:12px 0}
+.index{width:22px;flex:none}
+.row div{flex:1}strong{font-size:clamp(17px,1.47vw,23px);letter-spacing:-.045em}
+.row p{display:none;font:16px/1.35 Arial;margin:6px 0 2px;max-width:39ch}
+.row[aria-current=true] p{display:block}
+.row[aria-current=true] .index{font-size:0}
+.row[aria-current=true] .index:after{content:'▶';color:#ed3915;font:18px Arial}
+.art{position:relative;container-type:inline-size;margin-bottom:3vw}
+.tape{display:block;position:relative;isolation:isolate;width:91%;margin:auto;aspect-ratio:1.58;transform:rotate(-9deg);border-radius:3cqw;background:repeating-linear-gradient(#ffffff0c 0 .12cqw,transparent .12cqw .45cqw),linear-gradient(140deg,#43423e,#151515 62%,#32312f);box-shadow:inset .25cqw .32cqw .25cqw #ffffff75,inset -.2cqw -.25cqw .15cqw #000,0 .9cqw #1b1917,0 1.2cqw #0d0d0c,0 2cqw 1.5cqw #20170488,0 6cqw 5cqw -2cqw #261b0b66;transition:transform .4s}
+.tape:hover{transform:rotate(-6deg) translateY(-1cqw)}
+.label{position:absolute;inset:7% 5% 24%;border-radius:3cqw;background:linear-gradient(#f7eed7 0 32%,var(--label) 32% 78%,#171717 78% 80%,var(--label) 80% 83%,#171717 83% 86%,var(--label) 86% 89%,#171717 89% 93%,var(--label) 93%);border:.65cqw solid #111;box-shadow:0 0 0 .2cqw #65615c;transition:background .4s}
+.label:before{content:'A';position:absolute;left:4%;top:5%;font:900 6.2cqw/1 Arial;color:#f7eed7;background:#171717;border-radius:.6cqw;padding:.85cqw 1.3cqw}
+.ink{position:absolute;top:0;left:17%;width:62%;height:32%;stroke:#141725;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
+.label:after{content:'C60';position:absolute;right:4%;top:9%;font:900 italic 4.2cqw Arial;letter-spacing:-.32cqw}
+.window{position:absolute;inset:38% 13% 28%;border-radius:10cqw;background:#21211f;box-shadow:inset 0 .4cqw 1cqw #000,0 .3cqw #fff6;display:flex;justify-content:space-between;align-items:center;padding:0 2.1cqw}
+.wheel{width:10cqw;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#d8d2c1 0 10deg,transparent 10deg 60deg),radial-gradient(circle,#302d27 45%,#dedbd0 47% 58%,#78766e 61%,#131311 64%);box-shadow:0 0 0 .4cqw #080808;animation:spin 2.5s linear infinite paused}
+.playing .wheel{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glass{width:46%;height:66%;border-radius:.9cqw;background:linear-gradient(115deg,#fff3 30%,transparent 31% 42%,#fff2 43% 60%,transparent 61%),radial-gradient(circle at -30% 50%,#17130f var(--l,55%),transparent calc(var(--l,55%) + 1%)),radial-gradient(circle at 130% 50%,#17130f var(--r,34%),transparent calc(var(--r,34%) + 1%)),#aaa490;box-shadow:inset 0 0 1cqw #000}
+.screw{position:absolute;width:2.2cqw;height:2.2cqw;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#191919 44% 56%,transparent 57%),linear-gradient(-45deg,#aea99b 43%,#191919 44% 56%,#726f66 57%);box-shadow:0 0 0 .45cqw #121212}
+.base{position:absolute;bottom:0;left:17%;width:66%;height:21%;background:linear-gradient(155deg,#494945,#20201e);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);border-top:.36cqw solid #74746c}
+.base:after{content:'';position:absolute;inset:48% 0 0;background:radial-gradient(circle at 10% 50%,black 5%,transparent 5.5%),radial-gradient(circle at 90% 50%,black 5%,transparent 5.5%),radial-gradient(circle at 25% 20%,#0b0b0a 4%,transparent 4.5%),radial-gradient(circle at 75% 20%,#0b0b0a 4%,transparent 4.5%)}
+.sticker{position:absolute;right:1%;bottom:-13%;width:26%;aspect-ratio:1;transform:rotate(12deg);background:#e2fa49;display:grid;place-content:center;text-align:center;font:900 3cqw/.95 Arial;letter-spacing:-.13cqw;pointer-events:none}
+.sticker b{font:1000 7cqw/.95 Arial;letter-spacing:-.3cqw}
+.caption{position:absolute;top:124%;left:5%;display:flex;gap:12px;align-items:center}
+.barcode{width:85px;height:25px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 7px,#111 7px 11px,transparent 11px 12px,#111 12px 13px,transparent 13px 17px)}
+footer{background:var(--ink);color:var(--paper);position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.player{height:106px;gap:30px}
+.transport{display:flex;gap:14px;align-items:center}
+.transport button,.sound{display:grid;place-items:center;width:35px;height:44px}
+#play{width:60px;height:60px;border-radius:50%;background:var(--red);color:#121212}
+#play:hover{background:#ff7650}
+#play svg{width:28px;height:28px}
+.info{width:18%;line-height:1.5}
+.info b{display:block;font:700 17px Arial;text-transform:none;letter-spacing:-.04em}
+.info span{font-size:11px;color:#ccc6b8}
+.time{gap:15px;flex:1}
+.wave{position:relative;height:48px;flex:1;display:flex;align-items:center;gap:2px}
+.wave i{background:#76766c;flex:1;min-width:0}
+.wave i.on{background:var(--red)}
+input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.wave:focus-within{outline:1px solid}
+@media(max-width:1050px){.wave i:nth-child(even){display:none}.player{gap:15px}.info{width:22%}}
+@media(max-width:800px){
+header{height:58px}.logo{font-size:29px}header>span{display:none}
+main{display:flex;flex-direction:column;padding:25px 0 0;gap:0;min-height:0}
+article{display:contents}h1{order:-1;font-size:9.2vw;white-space:nowrap;transform:none;margin:0 0 32px}h1 br{display:none}
+.art{width:min(88%,470px);margin-bottom:clamp(58px,15vw,95px)}
+.caption{display:none}
+.list{width:100%}.row{padding:11px 0;gap:10px}.row p{font-size:15px}.row strong{font-size:18px}
+.player{height:109px;display:grid;grid-template-columns:1fr auto 36px;grid-template-rows:57px 37px;gap:2px 12px;padding-top:8px}
+.transport{grid-column:2;grid-row:1;gap:2px}#play{width:48px;height:48px}
+.info{width:auto}.info b{font-size:15px}.info span{font-size:10px}.time{grid-column:1/4;grid-row:2}
+.wave{height:32px}.wave i:nth-child(3n){display:none}body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.wheel{animation:none}.tape{transition:none}}
+</style></head><body><header><div class="logo">reee<sup>✳</sup></div><span>Shishir’s mixtape &nbsp; / &nbsp; 2026</span><div class="tools"><button id="share">Share ↗</button></div></header>
+<main>
+<div class="art">
+<button class="tape" aria-label="Play mixtape">
+<span class="label">
+<svg class="ink" viewBox="0 0 250 64" aria-hidden="true"><path d="M61 14Q74 -4 39 10T17 29Q74 35 45 47T3 52L24 43M52 52L78 5L59 40Q94 5 75 38Q68 52 93 29L87 43Q92 47 109 30M99 18l3 -5M121 23Q98 31 113 36T105 48L134 32M124 46Q166 -5 151 6L130 40Q165 7 148 40Q141 54 168 25L160 43L182 25L174 43Q190 21 201 26M174 14l4 -6M49 57Q130 49 232 47L194 56"/></svg>
+<span class="window"><span class="wheel"></span><span class="glass"></span><span class="wheel"></span></span></span>
+<span class="base"></span><span class="screw" style="left:2%;top:3%"></span><span class="screw" style="left:95%;top:3%"></span><span class="screw" style="left:2%;top:92%"></span><span class="screw" style="left:95%;top:92%"></span><span class="screw" style="left:49%;top:78%"></span></button>
+<div class="sticker" style="clip-path:polygon(100.00% 50.00%,92.56% 56.12%,97.97% 64.09%,89.11% 67.86%,92.06% 77.03%,82.50% 78.16%,82.74% 87.79%,73.25% 86.17%,70.77% 95.48%,62.11% 91.26%,57.12% 99.49%,50.00% 93.00%,42.88% 99.49%,37.89% 91.26%,29.23% 95.48%,26.75% 86.17%,17.26% 87.79%,17.50% 78.16%,7.94% 77.03%,10.89% 67.86%,2.03% 64.09%,7.44% 56.12%,0.00% 50.00%,7.44% 43.88%,2.03% 35.91%,10.89% 32.14%,7.94% 22.97%,17.50% 21.84%,17.26% 12.21%,26.75% 13.83%,29.23% 4.52%,37.89% 8.74%,42.88% 0.51%,50.00% 7.00%,57.12% 0.51%,62.11% 8.74%,70.77% 4.52%,73.25% 13.83%,82.74% 12.21%,82.50% 21.84%,92.06% 22.97%,89.11% 32.14%,97.97% 35.91%,92.56% 43.88%)">VOL.<b>26</b></div>
+<div class="caption"><span class="barcode"></span> REEE–026 &nbsp; / &nbsp; Stereo</div>
+</div>
+<article><h1>ChatGPT <br>Wrapped</h1><div class="list"><div class="meta"><span>Shishir’s 2026</span><span>06 cuts &nbsp; / &nbsp; 01:43</span></div><div id="tracks"></div></div></article>
+</main>
+<footer><div class="player">
+<div class="transport"><button id="prev" aria-label="Previous cut"><svg viewBox="0 0 24 24"><path d="M3 4h3v16H3zm18 0L7 12l14 8z"/></svg></button>
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="icon" d="M6 3v18l16-9z"/></svg></button>
+<button id="next" aria-label="Next cut"><svg viewBox="0 0 24 24"><path d="M18 4h3v16h-3zM3 4v16l14-8z"/></svg></button></div>
+<div class="info" aria-live="polite"><span></span><b></b></div>
+<div class="time"><span id="clock">0:00</span><div class="wave"><input type="range" aria-label="Seek through the mixtape" min="0" max="103" step=".1" value="0"></div>1:43</div>
+<button class="sound" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2z"/><path id="waves" fill="none" stroke="currentColor" stroke-width="2" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button></div></footer>
+<audio id="mix" src="/reee-26.mp3" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s),mix=$('#mix'),seek=$('input'),play=$('#play');
+const cuts=[
+[0,"Can you hear me?","I spent 2026 getting computers to speak Nepali. Then I spent a surprising amount of time getting them to stop talking when someone interrupts."],
+[17,"Who said that?","One voice is speech recognition. Two people talking over each other is how I ended up asking ChatGPT about speaker diarization."],
+[34,"Paperwork, unplugged","I built a scanner for invoices, gave it a voice assistant and called it Khata Scanner. Even my paperwork got a speaking part."],
+[54,"Underwater construction","I wanted to see how a bridge pillar gets built underwater. Somewhere along the way, a perfectly reasonable question turned into a film brief."],
+[74,"Can we skip Blender?","I asked for a 3D animation. Then I asked if we could do it without Blender. Apparently I like my side projects on hard mode."],
+[89,"Keep it simple","My usual request after listing seven requirements. For this page I lasted one version before asking for a redesign and a lot more music."]
+];
+const names=['Talkback','Paper Jam','Render Queue'];
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let active=-1,ctx,click;
+mix.volume=.78;
+const clickData=fetch('/deck-key.mp3').then(r=>r.arrayBuffer()).catch(()=>null);
+function fx(rate=1){
+ if(mix.muted||!window.AudioContext)return;
+ if(!ctx){ctx=new AudioContext();click=clickData.then(a=>a&&ctx.decodeAudioData(a)).catch(()=>null)}
+ ctx.resume();click.then(b=>{if(!b||mix.muted)return;let src=ctx.createBufferSource(),gain=ctx.createGain();gain.gain.value=.72;src.buffer=b;src.playbackRate.value=rate;src.connect(gain).connect(ctx.destination);src.start()})
+}
+const rows=cuts.map(([t,title,story],i)=>{
+ let b=document.createElement('button');b.className='row';b.innerHTML='<span class="index">0'+(i+1)+'</span><div><strong>'+title+'</strong><p>'+story+'</p></div><span class="length">'+fmt(t)+'</span>';
+ b.onclick=()=>jump(i);$('#tracks').append(b);return b;
+});
+const bars=Array.from('999a7bed5b5b5dfa9796bce5b5c7cfb99a7bed5b6b6ff99796bcd5c7c7db885a7b9ddb6688a6d9a5a78baeb9677b7ca88787b9dcb6678a6d995a78aaeb9677b67b979aaa9a6ab9b988aab9a6b9ab897ab9a96aaaa9a6abbb9652',n=>{
+ let b=document.createElement('i');b.style.height=parseInt(n,16)*6+'%';$('.wave').append(b);return b
+});
+function update(){
+ let t=mix.currentTime,i=cuts.filter(c=>c[0]<=t).length-1;
+ if(i!==active){
+ active=i;rows.forEach((b,j)=>b.setAttribute('aria-current',i===j));
+ $('.info span').textContent='0'+(i+1)+' / '+names[i>>1];$('.info b').textContent=cuts[i][1];
+ document.documentElement.style.setProperty('--label',['#ff5129','#66b9ed','#e9b6ea'][i>>1]);
+ if(!mix.paused&&innerWidth<=800){
+ const rect=rows[i].getBoundingClientRect();
+ if(rect.bottom>innerHeight-120||rect.top<0)rows[i].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ }
+ }
+ seek.value=t;$('#clock').textContent=fmt(t);bars.forEach((b,j)=>b.classList.toggle('on',j/bars.length<t/103));
+ $('.glass').style.setProperty('--l',55-23*t/103+'%');$('.glass').style.setProperty('--r',32+23*t/103+'%')
+}
+function start(){mix.play().catch(e=>{if(e.name!=='AbortError')$('.info b').textContent='Tap play to retry'})}
+function jump(i){fx(1.45);mix.currentTime=cuts[(i+6)%6][0];start();update()}
+function toggle(){fx(mix.paused?1:.78);if(mix.paused)start();else mix.pause()}
+function state(){
+ let p=!mix.paused;document.body.classList.toggle('playing',p);play.ariaLabel=p?'Pause':'Play';$('.tape').ariaLabel=play.ariaLabel+' mixtape';
+ $('#icon').setAttribute('d',p?'M5 4h5v16H5zm9 0h5v16h-5z':'M6 3v18l16-9z')
+}
+mix.onplay=mix.onpause=state;mix.ontimeupdate=update;mix.onended=()=>{fx(.65);mix.currentTime=0;update()};
+play.onclick=$('.tape').onclick=toggle;$('#prev').onclick=()=>jump(active-1);$('#next').onclick=()=>jump(active+1);
+seek.oninput=()=>{mix.currentTime=+seek.value;update()};seek.onchange=()=>fx(1.9);
+$('.sound').onclick=()=>{mix.muted=!mix.muted;$('.sound').ariaLabel=mix.muted?'Unmute':'Mute';$('#waves').setAttribute('d',mix.muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8m3-11q7 7 0 14');fx()};
+onkeydown=e=>{if(e.target.matches('input')||(e.code==='Space'&&e.target.matches('button'))||e.altKey||e.ctrlKey||e.metaKey)return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='ArrowRight')jump(active+1);if(e.key==='ArrowLeft')jump(active-1)};
+$('#share').onclick=async()=>{let url='https://reee.tech/';try{if(navigator.share)return await navigator.share({title:document.title,url});await navigator.clipboard.writeText(url);$('#share').textContent='Copied!';setTimeout(()=>$('#share').textContent='Share ↗',1800)}catch(e){if(e.name!=='AbortError')prompt('Copy link',url)}};
+update();
+</script></body></html>
